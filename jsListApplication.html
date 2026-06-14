@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Modern dark background layout centering */
+        body {
+            background-color: #121824; /* Deep navy dark mode */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #e2e8f0;
+        }
+
+        /* Clean application dashboard card container */
+        .todo-card {
+            background-color: #1e293b; /* Sleek contrast slate card */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 340px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 12px;
+        }
+
+        /* Input field and wrapper styling */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background-color: #0f172a;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #3b82f6; /* Accent blue focus state */
+        }
+
+        /* Add Button styling */
+        button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Dynamic Unordered List (ul) styling */
+        ul {
+            list-style-type: none; /* Removes default dots */
+            padding: 0;
+            margin: 0;
+            max-height: 220px;
+            overflow-y: auto; /* Adds clean scrollbar if list gets long */
+        }
+
+        /* Dynamic List Items (li) styling */
+        li {
+            background-color: #334155;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #f1f5f9;
+            animation: fadeIn 0.2s ease-in-out; /* Smooth pop-in animation */
+        }
+
+        /* Quick pop animation for new list rows */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="todo-card">
+        <h2>To-Do List Application</h2>
+        
+        <div class="input-group">
+            <input type="text" id="task" placeholder="Add a new task...">
+            <button onclick="add()">Add</button>
+        </div>
+
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+    function add() {
+        // Read input text value
+        let task = document.getElementById("task").value;
+        
+        // Prevent adding empty tasks to the dashboard
+        if (task.trim() === "") {
+            alert("Please type a task first!");
+            return;
+        }
+
+        // Programmatically generate a clean 'li' container row 
+        let li = document.createElement("li");
+        li.textContent = task;
+        
+        // Append child adds the newly created container onto the bottom of the list
+        document.getElementById("list").appendChild(li);
+        
+        // Wipe original string contents out of text element box
+        document.getElementById("task").value = "";
+    }
+    </script>
+
+</body>
+</html>

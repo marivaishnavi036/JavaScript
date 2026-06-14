@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Modern deep royal purple background color */
+        body {
+            background-color: #2d1b4e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Clean generator card interface container */
+        .generator-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 280px;
+        }
+
+        h2 {
+            color: #1e1b4b;
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* Accent action button styling */
+        button {
+            background-color: #7c3aed; /* Vibrant purple button */
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            background-color: #6d28d9;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Dynamic generated random number presentation styling */
+        #num {
+            margin-top: 25px;
+            margin-bottom: 0;
+            font-size: 48px;
+            font-weight: 800;
+            color: #059669; /* Bold emerald green color for the number */
+            min-height: 58px; /* Reserves space so card layout doesn't jitter */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="generator-card">
+        <h2>Random Number Generator</h2>
+        <button onclick="gen()">Generate</button>
+        <p id="num"></p>
+    </div>
+
+    <script>
+    function gen() {
+        // Math.random() generates a decimal between 0 and 1
+        // Multiplying by 100 and floor-rounding yields whole numbers from 0 to 99
+        let n = Math.floor(Math.random() * 100);
+        document.getElementById("num").innerHTML = n;
+    }
+    </script>
+
+</body>
+</html>

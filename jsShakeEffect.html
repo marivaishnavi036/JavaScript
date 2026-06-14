@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background-color: #1e1e24; 
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #btn {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+            /* Notice: We DO NOT add 'transform' to transitions here */
+            /* This ensures the shake stays fast and snappy! */
+            transition: background-color 0.2s, box-shadow 0.2s; 
+        }
+
+        #btn:hover {
+            background-color: #ff4d5a;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btn">Click Me</button>
+
+    <script>
+    let btn = document.getElementById("btn");
+
+    btn.addEventListener("click", function() {
+        // Shift left instantly
+        btn.style.transform = "translateX(-5px)";
+
+        // Shift right after 100ms
+        setTimeout(() => {
+            btn.style.transform = "translateX(5px)";
+        }, 100);
+
+        // Return to center after 200ms
+        setTimeout(() => {
+            btn.style.transform = "translateX(0)";
+        }, 200);
+    });
+    </script>
+
+</body>
+</html>

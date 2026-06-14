@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Smooth, clean pastel teal background */
+        body {
+            background-color: #eef1f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Centered calculation card wrapper */
+        .calculator-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(149, 157, 165, 0.2);
+            text-align: center;
+            width: 320px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #5a6c7d;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        /* Number field input styling */
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Action button styling */
+        button {
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Dynamic output container text */
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2ecc71; /* Highlighting the output in success green */
+            min-height: 24px; /* Prevents card layout layout shifting */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Age Calculator</h2>
+        
+        <label for="year">Enter Birth Year:</label>
+        <input type="number" id="year" placeholder="e.g. 2001">
+        
+        <button onclick="calc()">Calculate</button>
+        
+        <p id="result"></p>
+    </div>
+
+    <script>
+    function calc() {
+        let year = document.getElementById("year").value;
+        
+        // Simple check to make sure they didn't submit a blank input
+        if (year === "") {
+            document.getElementById("result").innerHTML = "Please enter a year!";
+            document.getElementById("result").style.color = "#e74c3c"; // Switch to red error text
+            return;
+        }
+
+        // Grab the actual current year from your computer's clock automatically
+        let currentYear = new Date().getFullYear();
+        let age = currentYear - year;
+        
+        // Output result and reset text color to success green
+        document.getElementById("result").style.color = "#2ecc71";
+        document.getElementById("result").innerHTML = "Age: " + age;
+    }
+    </script>
+
+</body>
+</html>
